@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOUGOU SOUGOU | Maroquinerie Premium</title>
+    <!-- Importation de la police de luxe -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <!-- Script pour l'animation 3D -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+
+    <style>
+        /* DESIGN SYSTEM - LUXE MINIMALISTE */
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gray: #f4f4f4;
+            --gold: #c5a059;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* BARRE D'ANNONCE */
+        .announcement-bar {
+            background-color: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .logo { font-size: 24px; font-weight: 600; letter-spacing: 2px; }
+
+        /* HERO SECTION AVEC 3D */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 60px 5%;
+            background-color: var(--gray);
+        }
+
+        .hero h1 { font-size: 40px; margin-bottom: 15px; }
+        .hero p { max-width: 600px; margin-bottom: 30px; font-weight: 300; }
+
+        /* VISUALISEUR 3D */
+        model-viewer {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            background-color: transparent;
+            margin-bottom: 30px;
+            cursor: grab;
+        }
+
+        /* BOUTONS */
+        .btn {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 15px 30px;
+            border: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn:hover { background-color: var(--gold); }
+        
+        .btn-whatsapp {
+            background-color: #25D366; /* Vert WhatsApp */
+            color: white;
+            font-weight: 600;
+        }
+        .btn-whatsapp:hover { background-color: #1ebd5a; }
+
+        /* SECTION PRODUITS */
+        .products { padding: 80px 5%; text-align: center; }
+        .products h2 { font-size: 32px; margin-bottom: 50px; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            padding: 20px;
+            border: 1px solid var(--gray);
+            transition: transform 0.3s;
+        }
+        .product-card:hover { transform: translateY(-10px); }
+        .product-card img { width: 100%; height: auto; margin-bottom: 20px; }
+        .product-card h3 { font-size: 20px; margin-bottom: 10px; }
+        .product-card .price { font-weight: 600; margin-bottom: 20px; color: var(--gold); }
+
+        /* POPUP WHATSAPP (MODAL) */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: var(--white);
+            padding: 40px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            text-align: left;
+        }
+
+        .modal h3 { margin-bottom: 10px; font-size: 24px; }
+        .modal p { font-size: 13px; color: #666; margin-bottom: 20px; }
+        .close-modal {
+            position: absolute; top: 15px; right: 20px;
+            font-size: 24px; cursor: pointer; color: #999;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 12px; margin-bottom: 5px; font-weight: 600; }
+        .form-group input {
+            width: 100%; padding: 10px; border: 1px solid #ccc; font-family: 'Montserrat';
+        }
+
+        /* STICKY WHATSAPP BOTTON */
+        .sticky-wa {
+            position: fixed; bottom: 20px; right: 20px;
+            background: #25D366; color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 30px; text-decoration: none;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre d'annonce -->
+    <div class="announcement-bar">
+        Livraison Express Sénégal 🇸🇳 | Paiement à la réception 📦
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">SOUGOU SOUGOU</div>
+        <nav style="font-size: 14px; font-weight: 600; cursor: pointer;">Menu ☰</nav>
+    </header>
+
+    <!-- Hero Section avec 3D -->
+    <section class="hero">
+        <h1>L'élégance sous tous ses angles.</h1>
+        <p>Ne laissez plus rien au hasard. Manipulez nos créations en 3D et découvrez l'excellence d'une maroquinerie pensée pour les leaders.</p>
+        
+        <!-- VISUALISEUR 3D (Modèle de test Google) -->
+        <model-viewer 
+            src="https://modelviewer.dev/shared-assets/models/glTF-Sample-Assets/Models/Shoe/glTF-Binary/Shoe.glb" 
+            auto-rotate 
+            camera-controls 
+            shadow-intensity="1"
+            alt="Modèle 3D Sougou Sougou">
+        </model-viewer>
+        
+        <p style="font-size: 12px; color: #666; margin-top: -20px;">👈 Faites tourner l'article avec votre doigt 👉</p>
+    </section>
+
+    <!-- Produits -->
+    <section class="products">
+        <h2>Nos Pièces Maîtresses</h2>
+        <div class="grid">
+            
+            <!-- Produit 1 -->
+            <div class="product-card">
+                <div style="background:#f4f4f4; height:250px; display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+                    <i>(Photo Exécutif)</i>
+                </div>
+                <h3>Le Porte-Documents "Exécutif"</h3>
+                <p style="font-size: 13px; margin-bottom: 10px;">Noir Intense. Cuir Premium.</p>
+                <div class="price">35 000 FCFA</div>
+                <button class="btn btn-whatsapp" onclick="openModal('Porte-Documents Exécutif', '35 000')">Commander via WhatsApp</button>
+            </div>
+
+            <!-- Produit 2 -->
+            <div class="product-card">
+                <div style="background:#f4f4f4; height:250px; display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+                    <i>(Photo Nomade)</i>
+                </div>
+                <h3>Le Sac de Voyage "Nomade"</h3>
+                <p style="font-size: 13px; margin-bottom: 10px;">Idéal pour vos séjours 48h.</p>
+                <div class="price">45 000 FCFA</div>
+                <button class="btn btn-whatsapp" onclick="openModal('Sac Nomade', '45 000')">Commander via WhatsApp</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Bouton WhatsApp Flottant -->
+    <a href="https://wa.me/221000000000" class="sticky-wa" target="_blank">💬</a>
+
+    <!-- LE POP-UP "ZERO FRICTION" -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal">
+            <span class="close-modal" onclick="closeModal()">×</span>
+            <h3>Validation Rapide ⚡</h3>
+            <p>Remplissez ces informations. Vous paierez uniquement à la réception de votre colis au Sénégal.</p>
+            
+            <input type="hidden" id="productName">
+            <input type="hidden" id="productPrice">
+
+            <div class="form-group">
+                <label>Prénom & Nom :</label>
+                <input type="text" id="clientName" placeholder="Ex: Ousmane Diop" required>
+            </div>
+            <div class="form-group">
+                <label>Téléphone :</label>
+                <input type="tel" id="clientPhone" placeholder="Ex: 77 000 00 00" required>
+            </div>
+            <div class="form-group">
+                <label>Ville / Quartier de livraison :</label>
+                <input type="text" id="clientCity" placeholder="Ex: Dakar, Almadies" required>
+            </div>
+            
+            <button class="btn btn-whatsapp" style="width: 100%; margin-top: 10px;" onclick="sendToWhatsApp()">Confirmer sur WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- LOGIQUE JAVASCRIPT -->
+    <script>
+        const modal = document.getElementById('orderModal');
+
+        // Ouvrir le pop-up et enregistrer le produit cliqué
+        function openModal(product, price) {
+            document.getElementById('productName').value = product;
+            document.getElementById('productPrice').value = price;
+            modal.style.display = 'flex';
+        }
+
+        // Fermer le pop-up
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Générer le message WhatsApp et rediriger
+        function sendToWhatsApp() {
+            let name = document.getElementById('clientName').value;
+            let phone = document.getElementById('clientPhone').value;
+            let city = document.getElementById('clientCity').value;
+            let product = document.getElementById('productName').value;
+            let price = document.getElementById('productPrice').value;
+
+            if(name === "" || phone === "" || city === "") {
+                alert("Veuillez remplir tous les champs s'il vous plaît.");
+                return;
+            }
+
+            // Remplacez par votre numéro WhatsApp SOUGOU SOUGOU (ex: 22177... sans le +)
+            let whatsappNumber = "221770000000"; 
+            
+            let message = `Bonjour SOUGOU SOUGOU ! 🌟%0AJe souhaite confirmer ma commande.%0A%0A🛍️ Produit : ${product}%0A💰 Prix : ${price} FCFA%0A👤 Nom : ${name}%0A📞 Tél : ${phone}%0A📍 Livraison : ${city}%0A%0APouvez-vous me confirmer le délai de livraison ? Je paierai à la réception.`;
+            
+            let whatsappLink = `https://wa.me/${whatsappNumber}?text=${message}`;
+            
+            // Ouvrir WhatsApp
+            window.open(whatsappLink, '_blank');
+            closeModal();
+        }
+    </script>
+</body>
+</html>
